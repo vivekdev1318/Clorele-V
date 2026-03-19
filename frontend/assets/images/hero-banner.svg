@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#heroGrad)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="100" cy="100" r="80" fill="white" opacity="0.1"/>
+  <circle cx="1100" cy="500" r="120" fill="white" opacity="0.08"/>
+  <circle cx="600" cy="300" r="150" fill="white" opacity="0.05"/>
+  
+  <!-- Text -->
+  <text x="600" y="200" font-size="64" font-weight="bold" fill="white" text-anchor="middle" font-family="Arial">
+    Premium Fashion Rental
+  </text>
+  <text x="600" y="280" font-size="32" fill="white" text-anchor="middle" opacity="0.9" font-family="Arial">
+    Rent. Style. Repeat.
+  </text>
+  <text x="600" y="350" font-size="18" fill="white" text-anchor="middle" opacity="0.7" font-family="Arial">
+    Sustainable luxury fashion at your fingertips
+  </text>
+  
+  <!-- CTA Button representation -->
+  <rect x="450" y="380" width="300" height="50" rx="25" fill="white"/>
+  <text x="600" y="415" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle" font-family="Arial">
+    Explore Collection
+  </text>
+</svg>

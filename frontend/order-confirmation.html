@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Clorele</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> Clorele
+            </a>
+            <div class="nav-menu nav-menu-responsive">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Shop</a>
+                <a href="#" id="profileDropdown" class="nav-link dropdown-toggle">
+                    <i class="fas fa-user"></i> Profile
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="user-dashboard.html">Dashboard</a>
+                    <a href="profile.html">Profile</a>
+                    <a href="#" onclick="logout(); return false;">Logout</a>
+                </div>
+            </div>
+            <div class="nav-icons">
+                <a href="cart.html" class="nav-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </a>
+                <a href="wishlist.html" class="nav-icon">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlistCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div style="background: #f9fafb; padding: 15px 20px; border-bottom: 1px solid #e5e7eb;">
+        <div class="container">
+            <a href="index.html" style="color: #667eea; text-decoration: none;">Home</a> /
+            <a href="cart.html" style="color: #667eea; text-decoration: none;">Cart</a> /
+            <span style="color: #999;">Order Confirmation</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 60px 20px;">
+        <div id="confirmationContainer" style="max-width: 600px; margin: 0 auto;">
+            <!-- Loading state -->
+            <div class="text-center" id="loadingState">
+                <div class="loading-spinner" style="width: 50px; height: 50px; margin: 20px auto;"></div>
+                <p>Loading order details...</p>
+            </div>
+
+            <!-- Success state -->
+            <div id="successState" style="display: none;">
+                <div style="text-align: center; padding: 40px 20px;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-check" style="font-size: 40px; color: white;"></i>
+                    </div>
+                    <h1 style="margin: 20px 0; color: #111; font-size: 28px;">Order Confirmed!</h1>
+                    <p style="color: #999; font-size: 16px; margin: 10px 0;">Thank you for renting with Clorele</p>
+                    <p style="color: #999; font-size: 14px; margin-bottom: 30px;">Your rental order has been successfully placed</p>
+                </div>
+
+                <!-- Order details card -->
+                <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 30px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <div style="color: #999; font-size: 12px; text-transform: uppercase; margin-bottom: 8px;">Order ID</div>
+                            <div id="orderId" style="font-weight: 600; font-size: 16px;">---</div>
+                        </div>
+                        <div>
+                            <div style="color: #999; font-size: 12px; text-transform: uppercase; margin-bottom: 8px;">Order Date</div>
+                            <div id="orderDate" style="font-weight: 600; font-size: 16px;">---</div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div style="color: #999; font-size: 12px; text-transform: uppercase; margin-bottom: 8px;">Total Amount</div>
+                            <div id="totalAmount" style="font-weight: 600; font-size: 20px; color: var(--primary-color);">---</div>
+                        </div>
+                        <div>
+                            <div style="color: #999; font-size: 12px; text-transform: uppercase; margin-bottom: 8px;">Status</div>
+                            <div style="font-weight: 600; font-size: 16px;"><span class="status-badge status-pending">Pending Confirmation</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery details -->
+                <div style="border-bottom: 1px solid #e5e7eb; padding: 20px 0; margin-bottom: 20px;">
+                    <h3 style="margin-top: 0; margin-bottom: 15px;">Delivery Address</h3>
+                    <p id="deliveryName" style="margin: 5px 0; font-weight: 500;">---</p>
+                    <p id="deliveryPhone" style="margin: 5px 0; color: #666;">---</p>
+                    <p id="deliveryAddress" style="margin: 5px 0; color: #666;">---</p>
+                </div>
+
+                <!-- Items -->
+                <div style="border-bottom: 1px solid #e5e7eb; padding: 20px 0; margin-bottom: 20px;">
+                    <h3 style="margin-top: 0; margin-bottom: 15px;">Rental Items</h3>
+                    <div id="rentalItemsList"></div>
+                </div>
+
+                <!-- Rental dates -->
+                <div style="border-bottom: 1px solid #e5e7eb; padding: 20px 0; margin-bottom: 20px;">
+                    <h3 style="margin-top: 0; margin-bottom: 15px;">Rental Period</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <div style="color: #999; font-size: 12px; margin-bottom: 5px;">Rental From</div>
+                            <p id="rentalFrom" style="margin: 0; font-weight: 500;">---</p>
+                        </div>
+                        <div>
+                            <div style="color: #999; font-size: 12px; margin-bottom: 5px;">Rental To</div>
+                            <p id="rentalTo" style="margin: 0; font-weight: 500;">---</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next steps -->
+                <div style="background: #eff6ff; border-left: 4px solid var(--primary-color); padding: 15px; border-radius: 8px; margin-bottom: 30px;">
+                    <h4 style="margin-top: 0; margin-bottom: 10px;">What happens next?</h4>
+                    <ul style="margin: 0; padding-left: 20px; color: #666; font-size: 14px;">
+                        <li style="margin: 8px 0;">Our team will confirm your order within 2 hours</li>
+                        <li style="margin: 8px 0;">You'll receive an SMS and email with tracking details</li>
+                        <li style="margin: 8px 0;">Items will be packaged and shipped on the rental date</li>
+                        <li style="margin: 8px 0;">You'll have free returns until 3 months after rental</li>
+                    </ul>
+                </div>
+
+                <!-- Action buttons -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+                    <a href="my-rentals.html" class="btn btn-primary" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-box"></i> View Rental
+                    </a>
+                    <a href="products.html" class="btn btn-outline" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-shopping-bag"></i> Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <!-- Error state -->
+            <div id="errorState" style="display: none; text-align: center;">
+                <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #fee; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-exclamation" style="font-size: 40px; color: var(--danger-color);"></i>
+                </div>
+                <h2 style="color: var(--danger-color); margin-bottom: 10px;">Something went wrong</h2>
+                <p id="errorMessage" style="color: #666; margin-bottom: 30px;">---</p>
+                <a href="cart.html" class="btn btn-primary" style="text-decoration: none; display: inline-block;">
+                    <i class="fas fa-arrow-left"></i> Back to Cart
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Clorele</h4>
+                <p>Premium fashion rental platform for sustainable style.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="#" onclick="event.preventDefault();">How It Works</a></li>
+                    <li><a href="#" onclick="event.preventDefault();">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="event.preventDefault();">Contact Us</a></li>
+                    <li><a href="#" onclick="event.preventDefault();">Track Order</a></li>
+                    <li><a href="#" onclick="event.preventDefault();">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#" onclick="event.preventDefault();">Privacy Policy</a></li>
+                    <li><a href="#" onclick="event.preventDefault();">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; padding-top: 20px; border-top: 1px solid #e5e7eb; color: #999;">
+            <p style="margin: 0;">&copy; 2024 Clorele. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/order-confirmation.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings - CLORELE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> CLORELE</a>
+            <div class="navbar-menu"><a href="index.html">Home</a><a href="products.html">Browse</a></div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-user-name" style="margin: 0 0 var(--spacing-xs);">Loading...</h3>
+                <p id="sidebar-user-email" style="margin: 0;">Loading...</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="user-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="my-rentals.html"><i class="fas fa-calendar-alt"></i> My Rentals</a></li>
+                <li><a href="my-listings.html" class="active"><i class="fas fa-list"></i> My Listings</a></li>
+                <li><a href="profile.html"><i class="fas fa-user-circle"></i> My Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>My Listings</h1>
+                <button class="btn btn-primary" onclick="window.location.href='list-clothes.html'">
+                    <i class="fas fa-plus"></i> Add New Item
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Listed Items</div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-change">Active</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Total Rents</div>
+                    <div class="stat-value">23</div>
+                    <div class="stat-change">All time</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Earnings</div>
+                    <div class="stat-value">₹8,500</div>
+                    <div class="stat-change">This month: ₹2,100</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Rating</div>
+                    <div class="stat-value">4.8</div>
+                    <div class="stat-change">from 45 reviews</div>
+                </div>
+            </div>
+
+            <!-- Active Listings -->
+            <div class="dashboard-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th>Price/Day</th>
+                            <th>Rents</th>
+                            <th>Rating</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                    <img src="assets/images/placeholder.jpg" alt="Item" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--border-radius);">
+                                    <div>
+                                        <div style="font-weight: 600;">Designer Suit</div>
+                                        <div style="font-size: var(--font-size-sm); color: var(--gray);">Size M</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Formal Wear</td>
+                            <td>₹800</td>
+                            <td>12</td>
+                            <td><span style="color: var(--warning-color);"><i class="fas fa-star"></i> 4.9</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="action-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                    <img src="assets/images/placeholder.jpg" alt="Item" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--border-radius);">
+                                    <div>
+                                        <div style="font-weight: 600;">Silk Saree</div>
+                                        <div style="font-size: var(--font-size-sm); color: var(--gray);">Red & Gold</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>Traditional</td>
+                            <td>₹1,200</td>
+                            <td>8</td>
+                            <td><span style="color: var(--warning-color);"><i class="fas fa-star"></i> 4.7</span></td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="action-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn delete" title="Delete"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--spacing-2xl);">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Fashion - CLORELE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> CLORELE
+            </a>
+            
+            <div class="navbar-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search designer clothes...">
+            </div>
+            
+            <div class="navbar-menu">
+                <a href="index.html">Home</a>
+                <a href="products.html" style="color: var(--primary-color);">Browse</a>
+                <a href="list-clothes.html">List Items</a>
+                <a href="my-rentals.html">My Rentals</a>
+            </div>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" onclick="window.location.href='wishlist.html'">
+                    <i class="fas fa-heart" style="font-size: 20px;"></i>
+                    <span class="icon-badge" id="wishlistCount">3</span>
+                </div>
+                <div class="navbar-icon" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-bag" style="font-size: 20px;"></i>
+                    <span class="icon-badge" id="cartCount">2</span>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-toggle">
+                        <i class="fas fa-user" style="font-size: 20px;"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="user-dashboard.html">Dashboard</a>
+                        <a href="profile.html">My Profile</a>
+                        <a href="my-listings.html">My Listings</a>
+                        <div class="dropdown-divider"></div>
+                        <button onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your Perfect Outfit</h1>
+            <p>Browse our exclusive collection of designer fashion for every occasion</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <div style="display: grid; grid-template-columns: 250px 1fr; gap: var(--spacing-lg); max-width: 1400px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-md);">
+        
+        <!-- Filters Sidebar -->
+        <aside>
+            <div class="filters-sidebar">
+                <h3 style="margin-bottom: var(--spacing-lg);">Filters</h3>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h3>Category</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" class="category-filter" value="saree"> Sarees
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="category-filter" value="lehenga"> Lehengas
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="category-filter" value="gown"> Gowns
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="category-filter" value="suit"> Suits
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="category-filter" value="casual"> Casual Wear
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="filter-group">
+                    <h3>Price Range (Per Day)</h3>
+                    <div class="price-range">
+                        <input type="number" id="priceMin" placeholder="Min" min="0" value="0">
+                        <span>-</span>
+                        <input type="number" id="priceMax" placeholder="Max" min="0" value="10000">
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: var(--spacing-md);">Apply</button>
+                </div>
+
+                <!-- Size Filter -->
+                <div class="filter-group">
+                    <h3>Size</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" class="size-filter" value="xs"> XS
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="size-filter" value="s"> S
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="size-filter" value="m"> M
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="size-filter" value="l"> L
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="size-filter" value="xl"> XL
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="size-filter" value="xxl"> XXL
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Designer Filter -->
+                <div class="filter-group">
+                    <h3>Designer</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" class="designer-filter"> Sabyasachi
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="designer-filter"> Manish Malhotra
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="designer-filter"> Anita Dongre
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="designer-filter"> Kunal Agrawal
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h3>Rating</h3>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" class="rating-filter"> 4★ & Above
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="rating-filter"> 3★ & Above
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="rating-filter"> 2★ & Above
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="rating-filter"> 1★ & Above
+                        </label>
+                    </div>
+                </div>
+
+                <button class="clear-filters btn btn-outline">Clear All Filters</button>
+            </div>
+        </aside>
+
+        <!-- Products Grid -->
+        <main>
+            <!-- Header with sorting -->
+            <div class="products-header">
+                <div>
+                    <p>Showing <strong id="productCount">12</strong> results</p>
+                </div>
+                <div class="sort-section">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="newest">Newest</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Container -->
+            <div class="products-container" id="productsContainer">
+                <!-- Products will be loaded here by JavaScript -->
+                <div class="loading" style="grid-column: 1/-1;">
+                    <div class="spinner"></div>
+                    <span>Loading products...</span>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button>&laquo;</button>
+                <button class="active">1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>4</button>
+                <button>&raquo;</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>CLORELE</h3>
+                    <p>India's largest fashion rental marketplace.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

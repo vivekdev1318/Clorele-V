@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - CLORELE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> CLORELE
+            </a>
+            
+            <div class="navbar-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search designer clothes...">
+            </div>
+            
+            <div class="navbar-menu">
+                <a href="index.html">Home</a>
+                <a href="products.html">Browse</a>
+                <a href="list-clothes.html">List Items</a>
+                <a href="my-rentals.html">My Rentals</a>
+            </div>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon" onclick="window.location.href='wishlist.html'">
+                    <i class="fas fa-heart" style="font-size: 20px;"></i>
+                    <span class="icon-badge">3</span>
+                </div>
+                <div class="navbar-icon" onclick="window.location.href='cart.html'">
+                    <i class="fas fa-shopping-bag" style="font-size: 20px;"></i>
+                    <span class="icon-badge">2</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div style="background: white; padding: var(--spacing-md); border-bottom: 1px solid var(--light-gray);">
+        <div class="container flex" style="gap: var(--spacing-sm);">
+            <a href="index.html" style="color: var(--primary-color);">Home</a>
+            <span>/</span>
+            <a href="products.html" style="color: var(--primary-color);">Products</a>
+            <span>/</span>
+            <span id="breadcrumbName">Product Details</span>
+        </div>
+    </div>
+
+    <!-- Product Details -->
+    <div class="container" style="padding: var(--spacing-2xl) 0;">
+        <div class="grid grid-2">
+            <!-- Product Images -->
+            <div>
+                <div style="position: relative; height: 500px; background: var(--light-gray); border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: var(--spacing-lg);">
+                    <img id="mainImage" src="assets/images/placeholder.jpg" alt="Product" style="width: 100%; height: 100%; object-fit: cover;">
+                    <span class="product-badge" style="position: absolute; top: var(--spacing-md); right: var(--spacing-md);">-40%</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--spacing-sm);">
+                    <img src="assets/images/placeholder.jpg" alt="View 1" class="product-thumbnail" style="height: 100px; object-fit: cover; border-radius: var(--border-radius); cursor: pointer; border: 2px solid var(--light-gray); transition: var(--transition-fast);">
+                    <img src="assets/images/placeholder.jpg" alt="View 2" class="product-thumbnail" style="height: 100px; object-fit: cover; border-radius: var(--border-radius); cursor: pointer; border: 2px solid var(--light-gray); transition: var(--transition-fast);">
+                    <img src="assets/images/placeholder.jpg" alt="View 3" class="product-thumbnail" style="height: 100px; object-fit: cover; border-radius: var(--border-radius); cursor: pointer; border: 2px solid var(--light-gray); transition: var(--transition-fast);">
+                    <img src="assets/images/placeholder.jpg" alt="View 4" class="product-thumbnail" style="height: 100px; object-fit: cover; border-radius: var(--border-radius); cursor: pointer; border: 2px solid var(--light-gray); transition: var(--transition-fast);">
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div>
+                <div class="product-brand" style="margin-bottom: var(--spacing-sm);">SABYASACHI</div>
+                <h1 id="productName">Luxurious Wedding Saree</h1>
+                
+                <div style="display: flex; align-items: center; gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(128 reviews)</span>
+                    </div>
+                    <span style="color: var(--gray);">|</span>
+                    <a href="#reviews" style="color: var(--primary-color);">See all reviews</a>
+                </div>
+
+                <!-- Price -->
+                <div style="background: var(--light-gray); padding: var(--spacing-lg); border-radius: var(--border-radius); margin-bottom: var(--spacing-lg);">
+                    <div style="display: flex; align-items: baseline; gap: var(--spacing-md); margin-bottom: var(--spacing-sm);">
+                        <span style="font-size: var(--font-size-3xl); font-weight: 700; color: var(--primary-color);">₹2,499</span>
+                        <span style="font-size: var(--font-size-lg); color: var(--gray); text-decoration: line-through;">₹4,199</span>
+                        <span style="background: var(--danger-color); color: white; padding: 4px 12px; border-radius: var(--border-radius); font-weight: 600;">-40%</span>
+                    </div>
+                    <p style="color: var(--gray); font-size: var(--font-size-sm);">Per day rental • 3 days minimum</p>
+                </div>
+
+                <!-- Product Details -->
+                <div style="background: white; border-radius: var(--border-radius); border: 1px solid var(--light-gray); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                        <div>
+                            <p style="color: var(--gray); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">Color</p>
+                            <p style="font-weight: 600;">Red & Gold</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">Material</p>
+                            <p style="font-weight: 600;">Pure Silk</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">Size</p>
+                            <p style="font-weight: 600;">One Size Fits All</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--gray); font-size: var(--font-size-sm); margin-bottom: var(--spacing-xs);">Occasion</p>
+                            <p style="font-weight: 600;">Wedding / Festival</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rental Options -->
+                <div style="margin-bottom: var(--spacing-lg);">
+                    <label style="display: block; margin-bottom: var(--spacing-md); font-weight: 600;">Select Rental Duration</label>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-md);">
+                        <button class="btn btn-outline" style="padding: var(--spacing-md);">
+                            <div>2 Days</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--primary-color);">₹1,799</div>
+                        </button>
+                        <button class="btn btn-primary" style="padding: var(--spacing-md); background: var(--primary-color); color: white;">
+                            <div>3 Days</div>
+                            <div style="font-size: var(--font-size-sm);">₹2,499</div>
+                        </button>
+                        <button class="btn btn-outline" style="padding: var(--spacing-md);">
+                            <div>5 Days</div>
+                            <div style="font-size: var(--font-size-sm); color: var(--primary-color);">₹3,999</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rental Dates -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                    <div>
+                        <label style="display: block; margin-bottom: var(--spacing-sm); font-weight: 600;">On Rent Date</label>
+                        <input type="date" style="width: 100%; padding: var(--spacing-md); border: 2px solid var(--light-gray); border-radius: var(--border-radius);">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: var(--spacing-sm); font-weight: 600;">Return Date</label>
+                        <input type="date" style="width: 100%; padding: var(--spacing-md); border: 2px solid var(--light-gray); border-radius: var(--border-radius);">
+                    </div>
+                </div>
+
+                <!-- Security Deposit -->
+                <div style="background: #fffbeb; padding: var(--spacing-md); border-radius: var(--border-radius); margin-bottom: var(--spacing-lg);">
+                    <p style="margin: 0;">
+                        <strong>Security Deposit Required:</strong> ₹3,000
+                    </p>
+                    <p style="color: var(--gray); font-size: var(--font-size-sm); margin: var(--spacing-xs) 0 0;">Refundable after return inspection</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div style="display: flex; gap: var(--spacing-md);">
+                    <button class="btn btn-primary btn-block" id="addToCartBtn" style="gap: var(--spacing-md);">
+                        <i class="fas fa-shopping-bag"></i> Add to Cart
+                    </button>
+                    <button class="btn btn-outline" style="flex: 0 0 auto; padding: var(--spacing-md) var(--spacing-lg);">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+
+                <!-- Delivery Info -->
+                <div style="background: white; border: 1px solid var(--light-gray); border-radius: var(--border-radius); padding: var(--spacing-lg); margin-top: var(--spacing-lg);">
+                    <h4 style="margin-top: 0;">Delivery Information</h4>
+                    <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                        <div style="flex: 0 0 40px;">
+                            <i class="fas fa-truck" style="font-size: 20px; color: var(--primary-color);"></i>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; margin: 0 0 var(--spacing-xs);">Free Delivery</p>
+                            <p style="margin: 0; color: var(--gray); font-size: var(--font-size-sm);">Home delivery within 24 hours</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: var(--spacing-md);">
+                        <div style="flex: 0 0 40px;">
+                            <i class="fas fa-undo" style="font-size: 20px; color: var(--primary-color);"></i>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; margin: 0 0 var(--spacing-xs);">Easy Returns</p>
+                            <p style="margin: 0; color: var(--gray); font-size: var(--font-size-sm);">Free pickup from your location</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Description -->
+        <div style="margin-top: var(--spacing-2xl); padding: var(--spacing-lg); background: white; border-radius: var(--border-radius); border: 1px solid var(--light-gray);">
+            <h2>Product Description</h2>
+            <p>This exquisite Sabyasachi saree is a masterpiece of Indian craftsmanship. Woven with pure silk and adorned with intricate embroidery, it's perfect for weddings and festivals. The saree features traditional motifs with a modern touch, making it a timeless choice for any special occasion.</p>
+            
+            <h3 style="margin-top: var(--spacing-lg);">Care Instructions</h3>
+            <ul style="margin-bottom: var(--spacing-lg);">
+                <li>Do not wash at home</li>
+                <li>Dry clean before each rental</li>
+                <li>Store in a cool, dry place</li>
+                <li>Handle with care to avoid tears</li>
+            </ul>
+
+            <h3>Care & Maintenance</h3>
+            <p>We provide professional dry cleaning and maintenance for each rental. The saree is inspected before and after each rental to ensure quality and durability.</p>
+        </div>
+    </div>
+
+    <!-- Similar Products -->
+    <section class="container" style="padding: var(--spacing-2xl) 0; border-top: 1px solid var(--light-gray);">
+        <h2>You Might Also Like</h2>
+        <div class="grid grid-4">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Similar Product">
+                    <span class="product-badge">-35%</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">MANISH MALHOTRA</div>
+                    <h4 class="product-name">Bridal Lehenga</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(256)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹3,999/3d</span>
+                            <span class="original">₹6,999</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Similar Product">
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">ANITA DONGRE</div>
+                    <h4 class="product-name">Evening Gown</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(89)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹1,999/2d</span>
+                            <span class="original">₹3,099</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Similar Product">
+                    <span class="product-badge new">New</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">KUNAL AGRAWAL</div>
+                    <h4 class="product-name">Premium Suit</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(156)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹1,499/2d</span>
+                            <span class="original">₹2,499</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Similar Product">
+                    <span class="product-badge">-25%</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">SABYASACHI</div>
+                    <h4 class="product-name">Party Saree</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(203)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹1,799/2d</span>
+                            <span class="original">₹2,399</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>CLORELE</h3>
+                    <p>India's largest fashion rental marketplace.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/product-detail.js"></script>
+</body>
+</html>

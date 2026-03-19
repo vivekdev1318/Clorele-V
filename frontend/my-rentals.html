@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rentals - CLORELE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> CLORELE</a>
+            <div class="navbar-menu"><a href="index.html">Home</a><a href="products.html">Browse</a></div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-user-name" style="margin: 0 0 var(--spacing-xs);">Loading...</h3>
+                <p id="sidebar-user-email" style="margin: 0;">Loading...</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="user-dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="my-rentals.html" class="active"><i class="fas fa-calendar-alt"></i> My Rentals</a></li>
+                <li><a href="my-listings.html"><i class="fas fa-list"></i> My Listings</a></li>
+                <li><a href="profile.html"><i class="fas fa-user-circle"></i> My Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <h1>My Rentals</h1>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(event, 'active')">Active</button>
+                <button class="tab" onclick="switchTab(event, 'upcoming')">Upcoming</button>
+                <button class="tab" onclick="switchTab(event, 'completed')">Completed</button>
+            </div>
+
+            <!-- Active Rentals -->
+            <div id="active" class="tab-content active">
+                <div class="dashboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Rental Period</th>
+                                <th>Days Left</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                        <img src="assets/images/placeholder.jpg" alt="Saree" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--border-radius);">
+                                        <div>
+                                            <div style="font-weight: 600;">Wedding Saree</div>
+                                            <div style="font-size: var(--font-size-sm); color: var(--gray);">Sabyasachi</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Mar 15 - Mar 18</td>
+                                <td><strong>2 days</strong></td>
+                                <td>₹2,499</td>
+                                <td><button class="btn btn-sm btn-outline">Extend</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                        <img src="assets/images/placeholder.jpg" alt="Gown" style="width: 50px; height: 50px; object-fit: cover; border-radius: var(--border-radius);">
+                                        <div>
+                                            <div style="font-weight: 600;">Evening Gown</div>
+                                            <div style="font-size: var(--font-size-sm); color: var(--gray);">Anita Dongre</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>Mar 20 - Mar 22</td>
+                                <td><strong>7 days</strong></td>
+                                <td>₹1,999</td>
+                                <td><button class="btn btn-sm btn-outline">Track</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Upcoming Rentals -->
+            <div id="upcoming" class="tab-content" style="display: none;">
+                <div class="dashboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Pickup Date</th>
+                                <th>Duration</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bridal Lehenga</td>
+                                <td>Apr 5, 2026</td>
+                                <td>3 days</td>
+                                <td>₹3,999</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Completed Rentals -->
+            <div id="completed" class="tab-content" style="display: none;">
+                <div class="dashboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Rental Period</th>
+                                <th>Amount Paid</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Casual Dress</td>
+                                <td>Feb 28 - Mar 1</td>
+                                <td>₹1,299</td>
+                                <td><span style="color: var(--warning-color);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--spacing-2xl);">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+    <script>
+        function switchTab(event, tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

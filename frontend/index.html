@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLORELE - Rent Premium Fashion Online</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <i class="fas fa-star"></i> CLORELE
+            </a>
+            
+            <div class="navbar-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search designer clothes...">
+            </div>
+            
+            <div class="navbar-menu">
+                <a href="index.html">Home</a>
+                <a href="products.html">Browse</a>
+                <a href="list-clothes.html">List Items</a>
+                <a href="my-rentals.html">My Rentals</a>
+            </div>
+            
+            <div class="navbar-icons">
+                <div class="navbar-icon">
+                    <i class="fas fa-heart" style="font-size: 20px;"></i>
+                    <span class="icon-badge">3</span>
+                </div>
+                <div class="navbar-icon">
+                    <i class="fas fa-shopping-bag" style="font-size: 20px;"></i>
+                    <span class="icon-badge">2</span>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-toggle">
+                        <i class="fas fa-user" style="font-size: 20px;"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="user-dashboard.html">Dashboard</a>
+                        <a href="profile.html">My Profile</a>
+                        <a href="my-listings.html">My Listings</a>
+                        <div class="dropdown-divider"></div>
+                        <button onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="navbar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Rent Premium Fashion For Every Occasion</h1>
+            <p>Access thousands of designer clothes at a fraction of the price. Sustainable fashion made simple.</p>
+            <button class="btn btn-primary btn-lg" onclick="window.location.href='products.html'">
+                <i class="fas fa-search"></i> Explore Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="container" style="padding: var(--spacing-2xl) 0;">
+        <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">Why Choose CLORELE?</h2>
+        <div class="grid grid-3">
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: var(--spacing-lg); text-align: center; color: var(--primary-color);">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3 style="text-align: center;">Premium Brands</h3>
+                <p style="text-align: center; color: var(--gray);">Access collections from top designers like Manish Malhotra, Sabyasachi, and more.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: var(--spacing-lg); text-align: center; color: var(--primary-color);">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <h3 style="text-align: center;">Save Up to 90%</h3>
+                <p style="text-align: center; color: var(--gray);">Rent instead of buy and save significantly on your fashion expenses.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: var(--spacing-lg); text-align: center; color: var(--primary-color);">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3 style="text-align: center;">Eco-Friendly</h3>
+                <p style="text-align: center; color: var(--gray);">Support sustainable fashion and reduce your carbon footprint.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: var(--spacing-lg); text-align: center; color: var(--primary-color);">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3 style="text-align: center;">Free Delivery</h3>
+                <p style="text-align: center; color: var(--gray);">Complimentary doorstep delivery and pickup for all rentals.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: var(--spacing-lg); text-align: center; color: var(--primary-color);">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 style="text-align: center;">Quality Assured</h3>
+                <p style="text-align: center; color: var(--gray);">Every piece is carefully inspected and dry-cleaned before delivery.</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 48px; margin-bottom: var(--spacing-lg); text-align: center; color: var(--primary-color);">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 style="text-align: center;">24/7 Support</h3>
+                <p style="text-align: center; color: var(--gray);">Our dedicated team is always ready to help you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Items -->
+    <section class="container" style="padding: var(--spacing-2xl) 0;">
+        <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">Featured Rentals</h2>
+        <div class="grid grid-4">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Designer Saree">
+                    <span class="product-badge">-40%</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">SABYASACHI</div>
+                    <h4 class="product-name">Luxe Wedding Saree</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(128)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹ 2,499/3d</span>
+                            <span class="original">₹ 4,199</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                        <button class="add-to-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Designer Lehenga">
+                    <span class="product-badge new">New</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">MANISH MALHOTRA</div>
+                    <h4 class="product-name">Bridal Lehenga</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(256)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹ 3,999/3d</span>
+                            <span class="original">₹ 6,999</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                        <button class="add-to-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Designer Gown">
+                    <span class="product-badge">-35%</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">ANITA DONGRE</div>
+                    <h4 class="product-name">Evening Gown</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(89)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹ 1,999/2d</span>
+                            <span class="original">₹ 3,099</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                        <button class="add-to-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Designer Suit">
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">KUNAL AGRAWAL</div>
+                    <h4 class="product-name">Premium Suit</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(156)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹ 1,499/2d</span>
+                            <span class="original">₹ 2,499</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                        <button class="add-to-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: var(--spacing-2xl);">
+            <button class="btn btn-outline btn-lg" onclick="window.location.href='products.html'">
+                View All Collections
+            </button>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section style="background: var(--light-gray); padding: var(--spacing-2xl) 0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: var(--spacing-2xl);">How It Works</h2>
+            <div class="grid grid-4">
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto var(--spacing-lg);">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4>Browse</h4>
+                    <p style="color: var(--gray);">Find your perfect outfit from our curated collection.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto var(--spacing-lg);">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4>Select</h4>
+                    <p style="color: var(--gray);">Choose your rental dates and duration.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto var(--spacing-lg);">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h4>Receive</h4>
+                    <p style="color: var(--gray);">Get it delivered to your doorstep.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto var(--spacing-lg);">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h4>Return</h4>
+                    <p style="color: var(--gray);">Send it back after your event.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: var(--spacing-2xl) 0; text-align: center;">
+        <div class="container">
+            <h2>Start Renting Today</h2>
+            <p style="font-size: var(--font-size-lg); color: var(--gray); margin-bottom: var(--spacing-lg);">Join thousands of fashion enthusiasts and experience premium style without the price tag.</p>
+            <a href="register.html" class="btn btn-primary btn-lg" style="margin-right: var(--spacing-md);">
+                Create Account
+            </a>
+            <a href="products.html" class="btn btn-outline btn-lg">
+                Start Browsing
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>CLORELE</h3>
+                    <p>India's largest fashion rental marketplace. Rent premium designer clothes for every occasion.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+                <div class="footer-payment">
+                    <span class="payment-icon"><i class="fab fa-cc-visa"></i></span>
+                    <span class="payment-icon"><i class="fab fa-cc-mastercard"></i></span>
+                    <span class="payment-icon"><i class="fab fa-cc-paypal"></i></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+</body>
+</html>

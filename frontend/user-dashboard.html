@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CLORELE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> CLORELE</a>
+            <div class="navbar-menu">
+                <a href="index.html">Home</a>
+                <a href="products.html">Browse</a>
+            </div>
+            <div class="dropdown" style="margin-left: auto;">
+                <button class="dropdown-toggle">
+                    <i class="fas fa-user" style="font-size: 20px;"></i>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="user-dashboard.html">Dashboard</a>
+                    <a href="profile.html">My Profile</a>
+                    <a href="my-listings.html">My Listings</a>
+                    <a href="my-rentals.html">My Rentals</a>
+                    <div class="dropdown-divider"></div>
+                    <button onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <h3 id="sidebar-user-name" style="margin: 0 0 var(--spacing-xs);">Loading...</h3>
+                <p id="sidebar-user-email" style="margin: 0;">Loading...</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="user-dashboard.html" class="active"><i class="fas fa-home" style="font-size: 18px;"></i> Dashboard</a></li>
+                <li><a href="my-rentals.html"><i class="fas fa-calendar-alt"></i> My Rentals</a></li>
+                <li><a href="my-listings.html"><i class="fas fa-list"></i> My Listings</a></li>
+                <li><a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a></li>
+                <li><a href="profile.html"><i class="fas fa-user-circle"></i> My Profile</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><button onclick="logout()" style="color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1 id="welcome-text">Welcome back! 👋</h1>
+                    <p style="color: var(--gray); margin: 0;">Here's your rental summary</p>
+                </div>
+                <button class="btn btn-primary" onclick="window.location.href='products.html'">Explore More</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Active Rentals</div>
+                    <div class="stat-value">2</div>
+                    <div class="stat-change">+1 this month</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Completed Rentals</div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-change">on time</div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-label">Items Listed</div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-change">₹8,500 earned</div>
+                </div>
+                <div class="stat-card danger">
+                    <div class="stat-label">Outstanding Amount</div>
+                    <div class="stat-value">₹0</div>
+                    <div class="stat-change">All paid</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(event, 'rentals')">Active Rentals</button>
+                <button class="tab" onclick="switchTab(event, 'history')">Rental History</button>
+                <button class="tab" onclick="switchTab(event, 'earnings')">Earnings</button>
+            </div>
+
+            <!-- Active Rentals -->
+            <div id="rentals" class="tab-content active">
+                <div class="dashboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Rental Period</th>
+                                <th>Pickup Date</th>
+                                <th>Return Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div id="history" class="tab-content" style="display: none;">
+                <div class="dashboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Duration</th>
+                                <th>Completion Date</th>
+                                <th>Amount</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bridal Lehenga</td>
+                                <td>3 days</td>
+                                <td>Mar 12, 2026</td>
+                                <td>₹3,999</td>
+                                <td><span style="color: var(--warning-color);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>Casual Dress</td>
+                                <td>2 days</td>
+                                <td>Mar 5, 2026</td>
+                                <td>₹1,299</td>
+                                <td><span style="color: var(--warning-color);"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Earnings -->
+            <div id="earnings" class="tab-content" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Earnings</div>
+                        <div class="stat-value">₹8,500</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">This Month</div>
+                        <div class="stat-value">₹2,100</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pending Payouts</div>
+                        <div class="stat-value">₹500</div>
+                    </div>
+                </div>
+                <div class="dashboard-table" style="margin-top: var(--spacing-lg);">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Your Item</th>
+                                <th>Rented By</th>
+                                <th>Date</th>
+                                <th>Earnings</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Designer Suit</td>
+                                <td>Rajesh K.</td>
+                                <td>Mar 10, 2026</td>
+                                <td>₹800</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--spacing-2xl);">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        function switchTab(event, tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabName).style.display = 'block';
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

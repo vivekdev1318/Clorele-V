@@ -1,0 +1,36 @@
+# Node modules
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
+
+# Uploads folder (but keep the folder structure)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Build files
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/

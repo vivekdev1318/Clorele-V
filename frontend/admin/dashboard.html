@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CLORELE</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <div class="admin-sidebar-brand">CLORELE</div>
+                <div class="admin-sidebar-subtitle">Admin Panel</div>
+            </div>
+
+            <ul class="admin-menu">
+                <div class="admin-menu-group">
+                    <div class="admin-menu-title">Main Menu</div>
+                    <li><a href="#" class="active"><i class="menu-icon fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="menu-icon fas fa-users"></i> Users</a></li>
+                    <li><a href="#"><i class="menu-icon fas fa-list"></i> Products</a></li>
+                    <li><a href="#"><i class="menu-icon fas fa-shopping-bag"></i> Orders</a></li>
+                </div>
+
+                <div class="admin-menu-group">
+                    <div class="admin-menu-title">Management</div>
+                    <li><a href="#"><i class="menu-icon fas fa-wallet"></i> Payments</a></li>
+                    <li><a href="#"><i class="menu-icon fas fa-exclamation-circle"></i> Disputes</a></li>
+                    <li><a href="#"><i class="menu-icon fas fa-cogs"></i> Settings</a></li>
+                </div>
+
+                <div class="admin-menu-group">
+                    <div class="admin-menu-title">Support</div>
+                    <li><a href="#"><i class="menu-icon fas fa-envelope"></i> Messages</a></li>
+                    <li><a href="#"><i class="menu-icon fas fa-headset"></i> Help</a></li>
+                    <li><button onclick="logout()" style="color: var(--danger-color);"><i class="menu-icon fas fa-sign-out-alt"></i> Logout</button></li>
+                </div>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="admin-header-left">
+                    <button class="navbar-toggle" style="margin-right: var(--spacing-lg);">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="admin-breadcrumb">
+                        <span>Dashboard</span> / <span>Home</span>
+                    </div>
+                </div>
+                <div class="admin-header-right">
+                    <div class="admin-notifications">
+                        <i class="fas fa-bell" style="font-size: 20px; cursor: pointer;"></i>
+                        <span class="notification-dot"></span>
+                    </div>
+                    <div class="dropdown">
+                        <button class="dropdown-toggle">
+                            <i class="fas fa-user-circle" style="font-size: 24px;"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="../profile.html">Profile</a>
+                            <a href="#">Settings</a>
+                            <div class="dropdown-divider"></div>
+                            <button onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Dashboard</h1>
+                    <div class="page-header-actions">
+                        <select style="padding: var(--spacing-sm) var(--spacing-md); border: 2px solid var(--light-gray); border-radius: var(--border-radius);">
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>Last 3 Months</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Metrics -->
+                <div class="dashboard-grid">
+                    <div class="metric-card users">
+                        <div class="metric-icon"><i class="fas fa-users"></i></div>
+                        <div class="metric-value">2,543</div>
+                        <div class="metric-label">Total Users</div>
+                        <p style="font-size: var(--font-size-sm); color: var(--success-color); margin: var(--spacing-sm) 0 0;">↑ 12% this month</p>
+                    </div>
+
+                    <div class="metric-card products">
+                        <div class="metric-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="metric-value">1,234</div>
+                        <div class="metric-label">Active Listings</div>
+                        <p style="font-size: var(--font-size-sm); color: var(--success-color); margin: var(--spacing-sm) 0 0;">↑ 8% this month</p>
+                    </div>
+
+                    <div class="metric-card revenue">
+                        <div class="metric-icon"><i class="fas fa-rupiah"></i></div>
+                        <div class="metric-value">₹4.2L</div>
+                        <div class="metric-label">Total Revenue</div>
+                        <p style="font-size: var(--font-size-sm); color: var(--success-color); margin: var(--spacing-sm) 0 0;">↑ 24% this month</p>
+                    </div>
+
+                    <div class="metric-card orders">
+                        <div class="metric-icon"><i class="fas fa-chart-bar"></i></div>
+                        <div class="metric-value">856</div>
+                        <div class="metric-label">Total Rentals</div>
+                        <p style="font-size: var(--font-size-sm); color: var(--success-color); margin: var(--spacing-sm) 0 0;">↑ 15% this month</p>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 style="margin: 0;">Revenue Trend</h3>
+                            <select style="padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--light-gray); border-radius: var(--border-radius);">
+                                <option>Monthly</option>
+                                <option>Weekly</option>
+                                <option>Daily</option>
+                            </select>
+                        </div>
+                        <div style="height: 300px; background: linear-gradient(180deg, #667eea15 0%, transparent 100%); border-radius: var(--border-radius); display: flex; align-items: flex-end; gap: var(--spacing-sm); padding: var(--spacing-lg);">
+                            <div style="flex: 1; height: 40%; background: var(--primary-color); border-radius: var(--border-radius-lg);"></div>
+                            <div style="flex: 1; height: 65%; background: var(--primary-color); border-radius: var(--border-radius-lg);"></div>
+                            <div style="flex: 1; height: 55%; background: var(--primary-color); border-radius: var(--border-radius-lg);"></div>
+                            <div style="flex: 1; height: 70%; background: var(--primary-color); border-radius: var(--border-radius-lg);"></div>
+                            <div style="flex: 1; height: 80%; background: var(--primary-color); border-radius: var(--border-radius-lg);"></div>
+                            <div style="flex: 1; height: 75%; background: var(--primary-color); border-radius: var(--border-radius-lg);"></div>
+                            <div style="flex: 1; height: 85%; background: var(--primary-color); border-radius: var(--border-radius-lg);"></div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3 style="margin: 0;">Category Breakdown</h3>
+                        </div>
+                        <div style="padding: var(--spacing-md);">
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                                <div style="flex: 1;">
+                                    <p style="margin: 0 0 var(--spacing-xs); padding-right: var(--spacing-md);">Sarees</p>
+                                    <div style="background: var(--light-gray); height: 8px; border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 45%; height: 100%; background: var(--primary-color);"></div>
+                                    </div>
+                                </div>
+                                <span style="font-weight: 600;">45%</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                                <div style="flex: 1;">
+                                    <p style="margin: 0 0 var(--spacing-xs)">Lehengas</p>
+                                    <div style="background: var(--light-gray); height: 8px; border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 30%; height: 100%; background: #764ba2;"></div>
+                                    </div>
+                                </div>
+                                <span style="font-weight: 600;">30%</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+                                <div style="flex: 1;">
+                                    <p style="margin: 0 0 var(--spacing-xs);">Others</p>
+                                    <div style="background: var(--light-gray); height: 8px; border-radius: 4px; overflow: hidden;">
+                                        <div style="width: 25%; height: 100%; background: #10b981;"></div>
+                                    </div>
+                                </div>
+                                <span style="font-weight: 600;">25%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="admin-table">
+                    <div class="table-header">
+                        <h2 style="margin: 0;">Recent Rentals</h2>
+                    </div>
+                    <div class="table-toolbar">
+                        <div class="table-search">
+                            <input type="text" placeholder="Search rentals...">
+                        </div>
+                        <div class="table-filters">
+                            <select><option>All Status</option><option>Active</option><option>Completed</option></select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>User</th>
+                                    <th>Item</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#ORD-2458</td>
+                                    <td>Priya Sharma</td>
+                                    <td>Wedding Saree</td>
+                                    <td>₹2,499</td>
+                                    <td>Mar 15, 2026</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-2457</td>
+                                    <td>Rajesh Kumar</td>
+                                    <td>Evening Gown</td>
+                                    <td>₹1,999</td>
+                                    <td>Mar 14, 2026</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-2456</td>
+                                    <td>Anita Singh</td>
+                                    <td>Bridal Lehenga</td>
+                                    <td>₹3,999</td>
+                                    <td>Mar 13, 2026</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

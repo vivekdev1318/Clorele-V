@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - CLORELE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .checkout-container { display: grid; grid-template-columns: 1fr 350px; gap: var(--spacing-lg); max-width: 1200px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-md); }
+        .checkout-form { background: white; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-sm); padding: var(--spacing-xl); }
+        .form-section { margin-bottom: var(--spacing-2xl); }
+        .tabs { display: flex; gap: var(--spacing-lg); margin-bottom: var(--spacing-lg); }
+        .tab { padding: var(--spacing-md); cursor: pointer; border-bottom: 2px solid transparent; }
+        .tab.active { border-bottom-color: var(--primary-color); color: var(--primary-color); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> CLORELE</a>
+            <div class="navbar-menu">
+                <a href="index.html">Home</a>
+                <a href="products.html">Browse</a>
+            </div>
+            <div class="navbar-icons">
+                <div class="navbar-icon"><i class="fas fa-shopping-bag" style="font-size: 20px;"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="background: white; padding: var(--spacing-lg); border-bottom: 1px solid var(--light-gray);">
+        <div class="container"><h1 style="margin: 0;">Checkout</h1></div>
+    </div>
+
+    <!-- Checkout Content -->
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <!-- Delivery Address -->
+            <div class="form-section">
+                <h2>Delivery Address</h2>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your full name">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="10-digit phone number">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" placeholder="Enter your address">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" placeholder="City">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" placeholder="State">
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode</label>
+                        <input type="text" placeholder="Pincode">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rental Dates -->
+            <div class="form-section">
+                <h2>Rental Details</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                    <div class="form-group">
+                        <label>Pickup Date</label>
+                        <input type="date">
+                    </div>
+                    <div class="form-group">
+                        <label>Return Date</label>
+                        <input type="date">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form-section">
+                <h2>Payment Method</h2>
+                <div class="tabs">
+                    <button class="tab active" onclick="selectPayment('card')">Credit/Debit Card</button>
+                    <button class="tab" onclick="selectPayment('upi')">UPI</button>
+                    <button class="tab" onclick="selectPayment('wallet')">Wallet</button>
+                </div>
+
+                <div id="cardPayment" class="payment-method">
+                    <div class="form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" placeholder="Name on card">
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--spacing-lg);">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="upiPayment" class="payment-method" style="display: none;">
+                    <div class="form-group">
+                        <label>UPI ID</label>
+                        <input type="text" placeholder="your.name@upi">
+                    </div>
+                </div>
+
+                <div id="walletPayment" class="payment-method" style="display: none;">
+                    <p>Available Balance: ₹5,000</p>
+                </div>
+            </div>
+
+            <!-- Terms -->
+            <div class="form-section">
+                <label class="checkbox" style="margin-bottom: var(--spacing-md);">
+                    <input type="checkbox" required>
+                    <span>I agree to the <a href="#">terms & conditions</a> and <a href="#">rental agreement</a></span>
+                </label>
+                <button class="btn btn-primary btn-block btn-lg">Complete Booking</button>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div style="background: white; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-sm); padding: var(--spacing-lg); height: fit-content;">
+            <h3 style="margin-top: 0;">Order Summary</h3>
+            <div style="margin-bottom: var(--spacing-lg);">
+                <div style="display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--light-gray);">
+                    <img src="assets/images/placeholder.jpg" alt="Product" style="width: 60px; height: 60px; object-fit: cover; border-radius: var(--border-radius);">
+                    <div style="flex: 1;">
+                        <h4 style="margin: 0 0 var(--spacing-xs);">Wedding Saree</h4>
+                        <p style="margin: 0; color: var(--gray); font-size: var(--font-size-sm);">3 days</p>
+                    </div>
+                    <span style="font-weight: 600;">₹2,499</span>
+                </div>
+            </div>
+            <div style="font-size: var(--font-size-sm);">
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--light-gray);">
+                    <span>Subtotal</span>
+                    <span>₹2,499</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--light-gray);">
+                    <span>Security Deposit</span>
+                    <span>₹3,000</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: var(--font-size-lg); font-weight: 700;">
+                    <span>Total</span>
+                    <span style="color: var(--primary-color);">₹5,499</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--spacing-2xl);">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+    <script>
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-method').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(method + 'Payment').style.display = 'block';
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

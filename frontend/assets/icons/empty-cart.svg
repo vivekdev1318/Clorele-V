@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="emptyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e5e7eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f3f4f6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#emptyGrad)"/>
+  
+  <!-- Shopping bag outline -->
+  <path d="M 100 150 L 110 100 Q 110 80 130 80 L 270 80 Q 290 80 290 100 L 300 150 Z" 
+        stroke="#d1d5db" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 100 150 L 110 300 Q 110 320 130 320 L 270 320 Q 290 320 290 300 L 300 150 Z" 
+        stroke="#d1d5db" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Handle -->
+  <path d="M 150 150 Q 200 60 250 150" stroke="#d1d5db" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Text -->
+  <text x="200" y="350" font-size="16" fill="#9ca3af" text-anchor="middle" font-family="Arial">
+    Your cart is empty
+  </text>
+</svg>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - CLORELE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .wishlist-container { max-width: 1200px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-md); }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand"><i class="fas fa-star"></i> CLORELE</a>
+            <div class="navbar-menu">
+                <a href="index.html">Home</a>
+                <a href="products.html">Browse</a>
+                <a href="my-rentals.html">My Rentals</a>
+            </div>
+            <div class="navbar-icons">
+                <div class="navbar-icon" style="color: var(--primary-color);"><i class="fas fa-heart" style="font-size: 20px;"></i></div>
+                <div class="navbar-icon" onclick="window.location.href='cart.html'"><i class="fas fa-shopping-bag" style="font-size: 20px;"></i></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="background: white; padding: var(--spacing-lg); border-bottom: 1px solid var(--light-gray);">
+        <div class="container"><h1 style="margin: 0;">My Wishlist</h1></div>
+    </div>
+
+    <!-- Wishlist Content -->
+    <div class="wishlist-container">
+        <div class="products-container">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Product">
+                    <span class="product-badge">-40%</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">SABYASACHI</div>
+                    <h4 class="product-name">Luxe Wedding Saree</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span>(128)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹2,499/3d</span>
+                            <span class="original">₹4,199</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                        <button class="add-to-wishlist" style="background: var(--danger-color); color: white;"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Product">
+                    <span class="product-badge new">New</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">MANISH MALHOTRA</div>
+                    <h4 class="product-name">Bridal Lehenga</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span>(256)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹3,999/3d</span>
+                            <span class="original">₹6,999</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                        <button class="add-to-wishlist" style="background: var(--danger-color); color: white;"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="assets/images/placeholder.jpg" alt="Product">
+                    <span class="product-badge">-35%</span>
+                </div>
+                <div class="product-content">
+                    <div class="product-brand">ANITA DONGRE</div>
+                    <h4 class="product-name">Evening Gown</h4>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span>(89)</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">
+                            <span class="current">₹1,999/2d</span>
+                            <span class="original">₹3,099</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="add-to-cart">Rent Now</button>
+                        <button class="add-to-wishlist" style="background: var(--danger-color); color: white;"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: var(--spacing-2xl);">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2026 CLORELE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/wishlist.js"></script>
+</body>
+</html>
